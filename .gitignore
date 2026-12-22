@@ -9,3 +9,7 @@
 *.user
 *.pidb
 *.booproj
+
+/build.log
+/Build/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/Build/*_BurstDebugInformation_DoNotShip/
