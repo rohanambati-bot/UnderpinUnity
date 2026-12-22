@@ -1,0 +1,4 @@
+mode,test,result,duration_seconds,finished_utc
+EditMode,SlotRoundTests.All64OutcomesAtEachStake,Passed,0.020287,2026-12-22 12:28:19Z
+EditMode,SlotRoundTests.RejectsInvalidAndUnaffordableWagers,Passed,0.000277,2026-12-22 12:28:19Z
+PlayMode,CabinetTests.SpinLocksControlsAndPaysTheVisibleResult,Passed,2.636772,2026-12-22 12:28:10Z
