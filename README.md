@@ -1,8 +1,10 @@
 # Jackpot
 
+**[Play Game](https://rohanambati-bot.github.io/UnderpinUnity/)** · Opens directly in a WebGL 2 browser. The first load downloads about 50 MB.
+
 A single-payline Unity 2D slot game using the artwork supplied for the [Underpin assignment](https://www.notion.so/Unity-Slot-Game-Assignment-246d48d8867b804198a1f4d3365cf67e). All credits are simulated and reset on reload.
 
-## Play the WebGL build
+## Run the WebGL build locally
 
 From the repository root, run
 
@@ -53,4 +55,4 @@ OpenAI Codex generated the gameplay code, runtime UI, animation, tests, editor b
 
 Unity compiled and exported WebGL successfully on 22 December 2026. [Recorded test results](Verification/tests.csv) cover two EditMode tests and one PlayMode test. The first PlayMode attempt looked up the balance by its text instead of its object name. Giving it a stable name fixed the test. Both EditMode tests also passed again after the final export script change.
 
-Browser checks over local HTTP covered wager selection, reels moving and stopping, nonmatching lines, a rapid double-click charged once, a zero-credit restart to 500, and a spin at 639 px window width. Winning payouts were checked with deterministic tests. No winning spin was observed in the browser sample. The responsive CSS was applied directly to the export and added to the build script for future exports. The updated script compiled but the full export was not repeated after that CSS change. Mobile hardware and other browser engines are unverified.
+Browser checks over local HTTP covered wager selection, reels moving and stopping, nonmatching lines, a rapid double-click charged once, a zero-credit restart to 500, and a spin at 639 px window width. Winning payouts were checked with deterministic tests. On GitHub Pages, a 10-credit spin landed three bells and awarded 120 credits, bringing the balance from 500 to 610. The responsive CSS was applied directly to the export and added to the build script for future exports. The updated script compiled but the full export was not repeated after that CSS change. Mobile hardware and other browser engines are unverified.
