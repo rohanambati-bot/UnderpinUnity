@@ -36,24 +36,27 @@ public sealed class JackpotGame : MonoBehaviour
         bg.anchorMin = Vector2.zero;
         bg.anchorMax = Vector2.one;
         bg.sizeDelta = Vector2.zero;
-        lever = Picture("slot-machine2",-134,0,816,624);
-        Picture("slot-machine1",-134,0,816,624);
+        lever = Picture("slot-machine2",-186,0,816,624);
+        Picture("slot-machine1",-186,0,816,624);
 
         var icons = new Texture[4];
         for (int i = 0; i < icons.Length; i++) icons[i] = Art("slot-symbol" + (i+1));
         for (int i = 0; i < reels.Length; i++)
         {
-            var window = Box("Reel " + (i+1), -260 + i*130,-39,108,209,Color.clear);
+            var window = Box("Reel " + (i+1), -312 + i*130,-39,108,209,Color.clear);
             reels[i] = new Reel(window,icons,i+1);
         }
         for (int side = -1; side <= 1; side += 2)
-            Box("Payline",-130+side*201,-39,28,5,Gold);
-        message = Label("Match three across the middle",-130,-265,386,22,Color.white);
+            Box("Payline",-182+side*201,-39,28,5,Gold);
+        Box("Readout",-182,-288,404,44,Ink);
+        message = Label("Match three across the middle",-182,-288,386,22,Color.white);
+        message.name = "Result";
         const int x = 350;
         Box("Panel",x,0,292,568,Ink);
         Box("Trim",x,281,292,6,Gold);
         Label("C R E D I T S",x,245,240,16,Gold);
         balance = Label("",x,200,250,44,Color.white);
+        balance.name = "Balance";
         Box("Rule",x,161,246,2,Violet);
         Label("THREE OF A KIND",x,131,260,17,Gold);
         for (int i = 0; i < icons.Length; i++)
@@ -105,7 +108,7 @@ public sealed class JackpotGame : MonoBehaviour
             yield return null;
             elapsed += Time.deltaTime;
             float pull = Mathf.Sin(Mathf.PI * Mathf.Clamp01(elapsed / .42f));
-            lever.anchoredPosition = new Vector2(-134,-90*pull);
+            lever.anchoredPosition = new Vector2(-186,-90*pull);
             for (int i = 0; i < 3; i++) reels[i].Animate(elapsed / (1.25f + .32f*i));
         } while (elapsed < 1.9f);
 
