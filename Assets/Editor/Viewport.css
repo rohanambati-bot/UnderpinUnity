@@ -1,0 +1,9 @@
+
+/* Keep the full cabinet and the Unity footer in view on smaller desktops. */
+body { background: #100d29; }
+.unity-desktop #unity-fullscreen-container:not(:fullscreen) {
+    width: min(1040px, 100vw, calc((100vh - 42px) * 5 / 3)) !important;
+    height: auto !important;
+    aspect-ratio: 5 / 3;
+}
+#unity-footer { background: white; height: 38px; }

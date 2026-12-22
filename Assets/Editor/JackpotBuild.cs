@@ -24,5 +24,7 @@ public static class JackpotBuild
         var report = BuildPipeline.BuildPlayer(new[] {path}, "Build/WebGL", BuildTarget.WebGL, BuildOptions.None);
         if (report.summary.result != BuildResult.Succeeded)
             throw new System.Exception("WebGL build failed. See the build log.");
+        System.IO.File.AppendAllText("Build/WebGL/TemplateData/style.css",
+            System.IO.File.ReadAllText("Assets/Editor/Viewport.css"));
     }
 }
